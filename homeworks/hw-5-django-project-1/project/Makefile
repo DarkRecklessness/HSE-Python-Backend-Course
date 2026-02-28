@@ -1,11 +1,25 @@
-run:
-	cd backend && python3 manage.py runserver
+up:
+	docker compose up --build -d
 
-migrations:
-	cd backend && python3 manage.py makemigrations
+down:
+	docker compose down
+
+restart:
+	docker compose down
+	docker compose up -d
+
+clean:
+	-docker compose down -v --rmi all --remove-orphans
+	-docker rm -f django-backend my-postgres-db
+	-docker rmi -f project-server project-db
+	-docker volume rm project_db_data
+	-docker system prune -f --volumes
 
 migrate:
-	cd backend && python3 manage.py migrate
+	docker compose exec server python manage.py migrate
+
+migrations:
+	docker compose exec server python manage.py makemigrations
 
 superuser:
-	cd backend && python3 manage.py createsuperuser
+	docker compose exec server python manage.py createsuperuser
