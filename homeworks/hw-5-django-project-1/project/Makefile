@@ -9,12 +9,8 @@ restart:
 	docker compose up -d
 
 clean:
-	-docker compose down -v --rmi all --remove-orphans
-	-docker rm -f django-backend my-postgres-db
-	-docker rmi -f project-server project-db
-	-docker volume rm project_db_data
-	-docker system prune -f --volumes
-
+	docker compose down -v --rmi local --remove-orphans
+	
 migrate:
 	docker compose exec server python manage.py migrate
 
@@ -23,3 +19,6 @@ migrations:
 
 superuser:
 	docker compose exec server python manage.py createsuperuser
+
+test:
+	docker compose exec server python manage.py test	

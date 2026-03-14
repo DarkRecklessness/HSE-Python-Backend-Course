@@ -1,7 +1,11 @@
 from django.db import migrations
 from django.contrib.auth.hashers import make_password
+import sys
 
 def create_mock_data(apps, schema_editor):
+    if 'test' in sys.argv:
+        return
+
     User = apps.get_model('blog', 'User')
     Post = apps.get_model('blog', 'Post')
     Comment = apps.get_model('blog', 'Comment')

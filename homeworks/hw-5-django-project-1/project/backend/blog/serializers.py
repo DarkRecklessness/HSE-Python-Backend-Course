@@ -14,6 +14,7 @@ class CommentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Comment
         fields = ['id', 'text', 'author', 'author_name', 'post', 'created_at']
+        read_only_fields = ['author', 'created_at']
 
 
 class PostSerializer(serializers.ModelSerializer):
@@ -23,6 +24,7 @@ class PostSerializer(serializers.ModelSerializer):
     class Meta:
         model = Post
         fields = ['id', 'title', 'content', 'author', 'author_name', 'created_at', 'likes', 'comments']
+        read_only_fields = ['author', 'created_at']
    
 
    
